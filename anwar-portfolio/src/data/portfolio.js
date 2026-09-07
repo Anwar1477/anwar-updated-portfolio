@@ -1,5 +1,8 @@
 import resumeFile from '../assets/Anwar_Hosen_CV.pdf';
 
+// Rotating job titles for the hero (typed/erased in a loop, in this order).
+export const roles = ['Frontend Developer', 'Frontend Engineer', 'Fullstack Developer'];
+
 export const personal = {
   name: 'Anwar Hosen',
   role: 'Frontend Developer — React & WordPress',
@@ -17,6 +20,15 @@ export const personal = {
     email: 'mailto:anwarhosen.dev@gmail.com',
   },
 };
+
+// Small factual highlights derived from the content below — used for the hero
+// stats strip. Keep these in sync with experience / education if they change.
+export const stats = [
+  { value: '3+', label: 'Years building React + WordPress' },
+  { value: '30+', label: 'Gutenberg blocks shipped on Ablocks' },
+  { value: '8+', label: 'Plugins & add-ons contributed to' },
+  { value: '3.82', label: 'CGPA in Computer Science (of 4.00)' },
+];
 
 export const about = {
   heading: 'About Me',

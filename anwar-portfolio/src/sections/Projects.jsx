@@ -7,7 +7,7 @@ export default function Projects() {
   const containerRef = useScrollReveal({ selector: '.reveal' });
 
   return (
-    <section id="projects" className="bg-white dark:bg-surface-dark py-24 sm:py-32">
+    <section id="projects" className="surface-veil py-24 sm:py-32">
       <div ref={containerRef} className="section-container">
         <SectionHeading
           kicker="Projects"

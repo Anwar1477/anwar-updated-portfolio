@@ -10,7 +10,7 @@ export default function About() {
   const textRef = useScrollReveal({ selector: '.reveal-about-text', y: 30 });
 
   return (
-    <section id="about" className="bg-white dark:bg-surface-dark py-24 sm:py-32">
+    <section id="about" className="surface-veil py-24 sm:py-32">
       <div className="section-container">
         <SectionHeading kicker="About Me" title="Getting to know me" />
 

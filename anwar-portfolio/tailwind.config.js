@@ -26,6 +26,10 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        glow: '0 0 60px -12px rgba(99, 102, 241, 0.45)',
       },
       backgroundImage: {
         'grid-light':

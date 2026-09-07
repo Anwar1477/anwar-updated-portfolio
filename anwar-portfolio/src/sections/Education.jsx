@@ -8,7 +8,7 @@ export default function Education() {
   const containerRef = useScrollReveal({ selector: '.reveal' });
 
   return (
-    <section id="education" className="bg-slate-50 dark:bg-surface-dark-alt py-24 sm:py-32">
+    <section id="education" className="surface-veil-alt py-24 sm:py-32">
       <div ref={containerRef} className="section-container">
         <SectionHeading kicker="Education" title="Academic background" />
 

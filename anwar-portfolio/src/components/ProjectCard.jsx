@@ -1,17 +1,55 @@
+import { useRef } from 'react';
 import { FiArrowUpRight, FiImage } from 'react-icons/fi';
 import { useAssetImage } from '../hooks/useAssetImage';
+import { gsap, prefersReducedMotion } from '../lib/gsap';
 
 export default function ProjectCard({ project }) {
   const { name, subtitle, description, tech, link, linkLabel, imageKey } = project;
   const image = useAssetImage(imageKey);
 
+  const cardRef = useRef(null);
+  const rotX = useRef(null);
+  const rotY = useRef(null);
+
+  const ensureQuickTo = () => {
+    if (!cardRef.current) return false;
+    if (!rotX.current) {
+      gsap.set(cardRef.current, { transformPerspective: 900, transformOrigin: 'center' });
+      rotX.current = gsap.quickTo(cardRef.current, 'rotationX', { duration: 0.5, ease: 'power2.out' });
+      rotY.current = gsap.quickTo(cardRef.current, 'rotationY', { duration: 0.5, ease: 'power2.out' });
+    }
+    return true;
+  };
+
+  const handlePointerMove = (event) => {
+    if (prefersReducedMotion || event.pointerType === 'touch') return;
+    if (!ensureQuickTo()) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    rotY.current(px * 6);
+    rotX.current(-py * 6);
+  };
+
+  const handlePointerLeave = () => {
+    if (!rotX.current) return;
+    rotX.current(0);
+    rotY.current(0);
+  };
+
   return (
-    <article className="card card-hover reveal group flex h-full flex-col overflow-hidden">
+    <article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="card card-hover reveal group flex h-full flex-col overflow-hidden"
+    >
       <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
         {image ? (
           <img
             src={image}
             alt={`${name} project preview`}
+            loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (

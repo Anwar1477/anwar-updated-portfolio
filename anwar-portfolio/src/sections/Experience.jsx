@@ -7,7 +7,7 @@ export default function Experience() {
   const containerRef = useScrollReveal({ selector: '.reveal' });
 
   return (
-    <section id="experience" className="bg-slate-50 dark:bg-surface-dark-alt py-24 sm:py-32">
+    <section id="experience" className="surface-veil-alt py-24 sm:py-32">
       <div ref={containerRef} className="section-container">
         <SectionHeading kicker="Experience" title="Where I've worked" />
 

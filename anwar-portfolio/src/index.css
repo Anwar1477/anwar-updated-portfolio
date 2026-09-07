@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,6 +7,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep anchored / focused sections clear of the fixed header */
+    scroll-padding-top: 88px;
   }
 
   body {
@@ -22,6 +24,12 @@
     @apply bg-accent-500/30 text-inherit;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   /* Smooth theme transitions for common properties across the app */
   *,
   *::before,
@@ -29,6 +37,21 @@
     transition-property: background-color, border-color, color, fill, stroke, box-shadow;
     transition-duration: 300ms;
     transition-timing-function: ease;
+  }
+
+  /* Respect the OS "reduce motion" setting: kill decorative loops + smooth scroll */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
@@ -38,19 +61,24 @@
   }
 
   .section-heading {
-    @apply text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight;
+    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1];
   }
 
   .section-kicker {
-    @apply text-accent-600 dark:text-accent-400 uppercase tracking-widest text-xs sm:text-sm font-semibold;
+    @apply inline-flex items-center gap-2 text-accent-600 dark:text-accent-400 uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold;
+  }
+
+  .section-kicker::before {
+    content: '';
+    @apply h-px w-6 bg-accent-500/60;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 font-semibold text-white shadow-lg shadow-accent-600/20 transition-all duration-300 hover:bg-accent-500 hover:shadow-accent-500/30 hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 font-semibold text-white shadow-lg shadow-accent-600/25 transition-all duration-300 hover:bg-accent-500 hover:shadow-accent-500/40 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-surface-dark;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-slate-300 dark:border-slate-700 px-6 py-3 font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-slate-300 dark:border-slate-700 px-6 py-3 font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-surface-dark;
   }
 
   .card {
@@ -60,10 +88,65 @@
   .card-hover {
     @apply hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-none dark:hover:border-accent-500/50;
   }
+
+  /* Translucent section "veils" — let the global molecular field show through
+     while keeping text comfortably readable. The hero is the most open; content
+     sections are more opaque; phones are more opaque still (smaller text, less
+     GPU headroom). */
+  .surface-veil {
+    @apply bg-white/[0.74] dark:bg-surface-dark/[0.72];
+  }
+
+  .surface-veil-alt {
+    @apply bg-slate-100/[0.66] dark:bg-surface-dark-alt/[0.64];
+  }
+
+  .surface-veil-hero {
+    @apply bg-white/[0.55] dark:bg-surface-dark/[0.52];
+  }
+}
+
+@media (max-width: 640px) {
+  .surface-veil {
+    @apply bg-white/90 dark:bg-surface-dark/[0.88];
+  }
+
+  .surface-veil-alt {
+    @apply bg-slate-100/[0.86] dark:bg-surface-dark-alt/[0.82];
+  }
+
+  .surface-veil-hero {
+    @apply bg-white/70 dark:bg-surface-dark/70;
+  }
+}
+
+/* Fixed layer that hosts the WebGL canvas. Its own background is a faint dot
+   grid so there is still a subtle "molecular" texture if WebGL is unavailable. */
+#molecular-bg {
+  background-color: theme('colors.surface.light');
+  background-image: radial-gradient(circle at center, rgba(99, 102, 241, 0.09) 1px, transparent 1.7px);
+  background-size: 46px 46px;
+}
+
+:root.dark #molecular-bg {
+  background-color: theme('colors.surface.dark');
+  background-image: radial-gradient(circle at center, rgba(129, 140, 248, 0.1) 1px, transparent 1.7px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #molecular-bg {
+    background-size: 40px 40px;
+  }
 }
 
 @layer utilities {
   .text-gradient {
     @apply bg-gradient-to-r from-accent-500 to-accent-700 dark:from-accent-400 dark:to-accent-600 bg-clip-text text-transparent;
+  }
+
+  /* Fine dotted texture used behind hero / section backgrounds */
+  .bg-dotted {
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }

@@ -28,7 +28,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-white dark:bg-surface-dark py-24 sm:py-32">
+    <section id="contact" className="surface-veil py-24 sm:py-32">
       <div ref={containerRef} className="section-container">
         <SectionHeading
           kicker="Contact"
